@@ -1,0 +1,16 @@
+[Unit]
+Description=i7-7700 power envelope (PL1 45W / PL2 65W, BD_PROCHOT cleared) with thermal watchdog
+After=systemd-modules-load.service
+Wants=systemd-modules-load.service
+
+[Service]
+Type=simple
+ExecStartPre=/sbin/modprobe msr
+ExecStart=/usr/bin/python3 -I /usr/local/sbin/cpu-envelope.py
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target
